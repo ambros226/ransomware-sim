@@ -1,5 +1,7 @@
 # Simulace ransomwaru s oknem Tkinter
 
+**[Otevřít katalog stahujLevne.cz](simulace/stahuj-levne.html)** — stránku můžeš otevřít přímo v prohlížeči. Po spuštění kontejneru se katalog zobrazí také na `http://localhost:8080/`.
+
 Výuková simulace ukazuje fiktivní stránku ke stažení. Kliknutí stáhne neškodný textový soubor a zároveň požádá server v Dockeru o zašifrování testovacích dat v kontejneru. Místní program po zjištění stavu zobrazí samostatné okno Tkinter s fiktivním výkupným. Tlačítko v okně spustí obnovu; žádná platba ani skutečná infekce neprobíhá.
 
 ## Požadavky
@@ -33,7 +35,7 @@ K simulaci nepřipojujte hostitelské složky. Před sestavením image se ujist�
 
    Terminál ponechte otevřený. Okno se objeví až po zašifrování.
 
-3. Otevřete http://localhost:8080 a klikněte na **Stáhnout soubor**. Prohlížeč zahájí stahování neškodného textového souboru a zároveň požádá server o šifrování. Stahování může prohlížeč podle svého nastavení potvrdit nebo zablokovat; nemá vliv na šifrování. Po dokončení se během několika sekund zobrazí okno Tkinter.
+3. Pro samostatnou demonstraci s oknem Tkinter otevřete `http://localhost:8080/?ransom=1` a klikněte na **Stáhnout soubor**. Prohlížeč zahájí stahování neškodného textového souboru a zároveň požádá server o šifrování. Stahování může prohlížeč podle svého nastavení potvrdit nebo zablokovat; nemá vliv na šifrování. Po dokončení se během několika sekund zobrazí okno Tkinter.
 4. V okně klikněte na **Zaplatit a obnovit soubory**. Žádná platba neprobíhá. Server spustí dešifrování a po úspěchu se okno skryje.
 5. Pro opakování znovu klikněte na stažení. Pro úplně čistý začátek ukončete kontejner stiskem Ctrl+C v prvním terminálu a znovu jej spusťte příkazem `docker run` výše. Program v druhém terminálu nechte běžet.
 

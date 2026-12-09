@@ -18,7 +18,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path in ('/', '/?ransom=1'):
+        if self.path == '/':
+            self.respond((ROOT / 'simulace' / 'stahuj-levne.html').read_bytes(), 'text/html; charset=utf-8')
+        elif self.path == '/?ransom=1':
             self.respond((ROOT / 'simulace' / 'demo.html').read_bytes(), 'text/html; charset=utf-8')
         elif self.path == '/spustit_ukazku.py':
             self.respond((ROOT / 'simulace' / 'spustit_ukazku.py').read_bytes(), 'text/x-python; charset=utf-8')
