@@ -20,6 +20,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/':
             self.respond((ROOT / 'simulace' / 'stahuj-levne.html').read_bytes(), 'text/html; charset=utf-8')
+        elif self.path.partition('?')[0] in ('/demo.html', '/sdilene-uloziste.html'):
+            self.respond((ROOT / 'simulace' / 'sdilene-uloziste.html').read_bytes(), 'text/html; charset=utf-8')
+        elif self.path in (
+            '/plakaty/ice.jpg', '/plakaty/city.jpg', '/plakaty/sand.jpg',
+            '/plakaty/woods.jpg', '/plakaty/sea.jpg', '/plakaty/light.jpg',
+        ):
+            self.respond((ROOT / 'simulace' / 'plakaty' / Path(self.path).name).read_bytes(), 'image/jpeg')
         elif self.path == '/?ransom=1':
             self.respond((ROOT / 'simulace' / 'demo.html').read_bytes(), 'text/html; charset=utf-8')
         elif self.path == '/spustit_ukazku.py':
